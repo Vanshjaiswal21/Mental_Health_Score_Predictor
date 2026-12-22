@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Mental Health Predictor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h2 class="welcome">How does your day shape your mind?</h2>
+    <h1>Student mental health predictor</h1>
+    <p>Describe a typical day and get the model’s predicted score.</p>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <section class="day">
+        <div class="day-head"><h2>Your day at a glance</h2><button type="button" id="sample">Fill sample data</button></div>
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p id="legend" aria-live="polite"></p>
+      </section>
+      <fieldset>
+        <legend>About you</legend>
+        <label>Age<input name="age" type="number" min="10" max="100" step="1" required></label>
+        <label>Gender<select name="gender" required></select></label>
+        <label>Country<input name="country" list="countries" placeholder="e.g. India" required></label>
+        <label>Academic level<select name="academic_level" required></select></label>
+        <datalist id="countries"></datalist>
+      </fieldset>
+
+      <fieldset>
+        <legend>Phone and social media</legend>
+        <label>Most used platform<select name="most_used_platform" required></select></label>
+        <label>Main purpose<select name="purpose_of_use" required></select></label>
+        <label>Daily usage (hours)<input name="avg_daily_usage_hours" type="number" min="0" max="24" step="any" required></label>
+        <label>Phone unlocks per day<input name="daily_unlocks" type="number" min="0" step="1" required></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Daily balance</legend>
+        <label>Study (hours)<input name="study_hours" type="number" min="0" max="24" step="any" required></label>
+        <label>Physical activity (hours)<input name="physical_activity_hours" type="number" min="0" max="24" step="any" required></label>
+        <label>Sleep per night (hours)<input name="sleep_hours_per_night" type="number" min="0" max="24" step="any" required></label>
+        <label>Stress level<select name="stress_level" required></select></label>
+      </fieldset>
+
+      <button type="submit" id="submit">Predict score</button>
+    </form>
+
+    <aside id="result" data-state="idle" aria-live="polite">
+      <div class="orb"><div><span id="score">?</span><small>out of 10</small></div></div>
+      <h2 id="title">Your score appears here</h2>
+      <p id="message">Fill in every field, then select “Predict score”.</p>
+      <p class="note">This is a model estimate, not a diagnosis. If you are struggling, talk to a counsellor or doctor.</p>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
