@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.https://mental-health-score-predictor-lvji.onrender.com:8000/predict";
+const API_URL = "https://mental-health-score-predictor-lvji.onrender.com/predict";
 
 const OPTIONS = {
   gender: ["Male", "Female"],
